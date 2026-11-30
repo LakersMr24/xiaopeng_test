@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e9f3ee">
+  <title>鹈鹕的海岸骑行 · A Little Coastal Ride</title>
+  <style>
+    :root { color-scheme: light; --ink: #244e4a; --paper: #f8f8ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; }
+    main { max-width: 1440px; margin: auto; padding: 32px 5vw 24px; }
+    header, footer, .controls, .brand { display: flex; align-items: center; }
+    header { justify-content: space-between; padding-bottom: 26px; border-bottom: 1px solid #244e4a24; }
+    .brand { gap: 10px; font-weight: 700; letter-spacing: 2px; font-size: 14px; }
+    .brand svg { width: 29px; height: 29px; }
+    .edition { font-size: 12px; letter-spacing: 2px; color: #638079; }
+    .intro { text-align: center; padding: 40px 0 26px; }
+    .eyebrow { font-size: 12px; letter-spacing: 4px; color: #65877c; margin: 0 0 12px; }
+    h1 { font-family: Georgia, 'STSong', 'SimSun', serif; font-size: clamp(30px, 4vw, 50px); font-weight: 500; letter-spacing: 5px; margin: 0 0 14px; }
+    .intro p:last-child { font-size: 14px; color: #74867b; letter-spacing: 2px; margin: 0; }
+    .scene { position: relative; overflow: hidden; border: 1px solid #d3e1d5; border-radius: 16px; background: #e8f3ed; }
+    #landscape { display: block; width: 100%; height: auto; }
+    .scene-label { position: absolute; top: 24px; left: 26px; font-size: 11px; letter-spacing: 2px; color: #52786d; }
+    .scene-label span { display: block; margin-top: 6px; font-size: 13px; letter-spacing: 1px; }
+    footer { justify-content: space-between; padding: 24px 2px; gap: 20px; }
+    .caption { font-family: Georgia, 'STSong', serif; font-size: 16px; margin: 0; }
+    .caption small { display: block; font: 11px 'Segoe UI', sans-serif; letter-spacing: 2px; color: #8a9990; margin-top: 7px; }
+    .controls { gap: 20px; }
+    button { cursor: pointer; border: 1px solid #b6ccc0; border-radius: 30px; padding: 11px 20px; font: inherit; font-size: 13px; color: var(--ink); background: transparent; min-width: 112px; }
+    button:hover { background: #e2ece1; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #e38a57; outline-offset: 4px; }
+    label { font-size: 12px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    input { width: 90px; accent-color: #417b68; cursor: pointer; }
+    output { width: 30px; font-variant-numeric: tabular-nums; }
+    .note { text-align: center; font-size: 11px; letter-spacing: 3px; color: #91a196; padding-top: 7px; }
+    @media(max-width: 600px) { main { padding: 20px 5vw; } header { padding-bottom: 18px; } .edition { font-size: 9px; letter-spacing: 1px; } .intro { padding: 32px 0 24px; } .intro p:last-child { font-size: 12px; letter-spacing: 1px; } .scene { border-radius: 12px; } #landscape { width: 150%; max-width: none; margin-left: -25%; } .scene-label { top: 14px; left: 14px; font-size: 9px; } .scene-label span { font-size: 10px; } footer { flex-direction: column; text-align: center; padding: 22px 0; } .controls { gap: 16px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor"/><path d="M5 19 Q10 13 15 19 T27 19 M8 23 Q13 17 18 23 T28 23" fill="none" stroke="currentColor"/><circle cx="20" cy="10" r="3" fill="currentColor"/></svg>慢悠悠俱乐部</div>
+    <span class="edition">THE SLOW DAYS CLUB</span>
+  </header>
+  <section class="intro">
+    <p class="eyebrow">A LITTLE COASTAL RIDE</p>
+    <h1>今天，慢慢骑。</h1>
+    <p>让海风带路，和鹈鹕一起兜个风。</p>
+  </section>
+  <section class="scene" aria-label="鹈鹕海岸骑行动画">
+    <div class="scene-label">SEASIDE / A GOOD DAY<span>海风轻轻 · 一路好心情</span></div>
+    <svg id="landscape" viewBox="0 0 1200 620" role="img" aria-labelledby="scene-title scene-desc">
+      <title id="scene-title">鹈鹕骑自行车</title>
+      <desc id="scene-desc">一只戴着绿色帽子、系着橙色围巾的白色鹈鹕，骑着珊瑚红自行车经过海边。双脚踩动踏板，车轮转动，远处有太阳、帆船和云朵。</desc>
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e6f2eb"/><stop offset="1" stop-color="#f4f4dc"/></linearGradient>
+        <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#9dcfc5"/><stop offset="1" stop-color="#c0dfcc"/></linearGradient>
+        <pattern id="road" width="220" height="90" patternUnits="userSpaceOnUse"><path d="M20 35h52 M148 68h24" stroke="#e6ddbd" stroke-width="3" stroke-linecap="round"/></pattern>
+        <g id="cloud" fill="#fffef1"><path d="M0 27 Q-5 12 14 11 Q20-8 43 3 Q64-4 72 15 Q96 12 99 28Z"/></g>
+        <g id="spokes" stroke="#68817c" stroke-width="1.7" opacity=".7"><path d="M-68 0H68 M0-68V68 M-48-48L48 48 M-48 48L48-48 M-63-26L63 26 M-26-63L26 63 M-63 26L63-26 M-26 63L26-63"/></g>
+        <g id="grass" fill="none" stroke="#7e9b73" stroke-width="3" stroke-linecap="round"><path d="M0 0q0-20-9-28 M0 0q3-30 14-36 M0 0q11-20 23-20"/></g>
+      </defs>
+      <path fill="url(#sky)" d="M0 0H1200V620H0Z"/>
+      <circle cx="928" cy="128" r="63" fill="#f4d888"/>
+      <circle cx="928" cy="128" r="77" fill="none" stroke="#f5e5af" stroke-width="1.5"/>
+      <g id="clouds"><use href="#cloud" x="155" y="110"/><use href="#cloud" transform="translate(740 68) scale(.7)"/><use href="#cloud" transform="translate(1070 184) scale(.85)"/></g>
+      <g fill="none" stroke="#76988b" stroke-width="2.5" stroke-linecap="round"><path d="M802 177q9-10 18 0q9-10 18 0 M1034 92q7-8 14 0q7-8 14 0 M270 205q6-7 12 0q6-7 12 0"/></g>
+      <path d="M0 307Q120 275 240 309T480 303T720 313T960 298T1200 307V389H0Z" fill="#bfd8bc"/>
+      <path d="M0 330Q183 310 370 332T758 329T1200 327V453H0Z" fill="url(#sea)"/>
+      <g stroke="#e6f3db" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M20 358h86m80 28h92m-15-40h40m468 24h55m105-22h70m-5 53h112M35 418h89m230-12h66m634-30h87"/></g>
+      <g id="boat" transform="translate(983 310)"><path d="M-26 5H30L19 17H-14Z" fill="#698e81"/><path d="M0-69V5" stroke="#6f8c78" stroke-width="2"/><path d="M-5-64L-5-3H-42Z" fill="#fffbe4"/><path d="M4-48L30-3H4Z" fill="#f2e4b3"/></g>
+      <path d="M0 446Q160 411 354 442T748 439T1200 427V620H0Z" fill="#dee1b7"/>
+      <path d="M0 480Q240 459 467 481T900 478T1200 475V594H0Z" fill="#f2eacf"/>
+      <path d="M0 487Q240 466 467 488T900 485T1200 482" fill="none" stroke="#faf6df" stroke-width="4"/>
+      <rect id="road-marks" y="495" width="1200" height="90" fill="url(#road)"/>
+      <g id="plants"><use href="#grass" x="119" y="461"/><use href="#grass" x="1080" y="469"/><use href="#grass" transform="translate(310 610) scale(.8)"/><use href="#grass" transform="translate(946 598) scale(1.1)"/><path d="M164 571h22m847-119h17M72 594h32" stroke="#a7b58b" stroke-width="3" stroke-linecap="round"/></g>
+      <ellipse cx="602" cy="534" rx="211" ry="14" fill="#6d806b" opacity=".13"/>
+      <g id="rider">
+        <!-- Rear leg, behind the bicycle frame. -->
+        <path id="leg-back" d="M566 343L610 399L575 466" fill="none" stroke="#c38a43" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#f5f1da" stroke="#304e49" stroke-width="9"><circle cx="465" cy="454" r="77"/><circle cx="753" cy="454" r="77"/></g>
+        <g fill="none" stroke="#b5beb0" stroke-width="2"><circle cx="465" cy="454" r="66"/><circle cx="753" cy="454" r="66"/></g>
+        <g transform="translate(465 454)"><g id="rear-wheel"><use href="#spokes"/><path d="M0-69h15" stroke="#f5b96b" stroke-width="5" stroke-linecap="round"/></g></g>
+        <g transform="translate(753 454)"><g id="front-wheel"><use href="#spokes"/><path d="M0-69h15" stroke="#f5b96b" stroke-width="5" stroke-linecap="round"/></g></g>
+        <path d="M450 366Q399 379 386 431M708 381Q759 350 805 393" fill="none" stroke="#efaa88" stroke-width="6" stroke-linecap="round"/>
+        <g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M465 454L538 355L587 454H465L707 354L587 454M707 354L753 454" stroke="#bc6555" stroke-width="10"/><path d="M465 454L538 355L587 454M538 355H707" stroke="#e58b70" stroke-width="7"/><path d="M538 355L528 329M707 354L693 304Q690 295 705 293L731 293" stroke="#52766b" stroke-width="7"/><path d="M722 293H742" stroke="#304e49" stroke-width="9"/><path d="M508 329H551" stroke="#304e49" stroke-width="12"/><path d="M465 454L587 436Q608 439 607 455Q605 474 587 474L465 463Z" stroke="#648276" stroke-width="2"/></g>
+        <circle cx="587" cy="454" r="21" fill="#e1ddc2" stroke="#547469" stroke-width="4"/>
+        <g fill="#45685e"><circle cx="465" cy="454" r="7"/><circle cx="753" cy="454" r="7"/></g>
+        <path id="crank" d="M561 454H613" stroke="#385b51" stroke-width="5" stroke-linecap="round"/>
+        <!-- The pelican's plump body, long neck, and characteristic throat pouch. -->
+        <path d="M493 286L459 262Q464 292 493 309L473 292Q478 318 509 323" fill="#e4e9d9" stroke="#526f63" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M502 277Q529 251 569 270Q595 282 608 263Q618 246 608 219Q591 180 607 150Q619 123 644 128Q672 132 674 157Q676 176 658 194Q645 211 657 244Q677 290 643 324Q614 355 551 347Q496 340 490 307Q488 288 502 277Z" fill="#fffdf0" stroke="#526f63" stroke-width="3"/>
+        <path d="M645 198Q633 232 648 260Q662 290 633 316Q605 340 555 335Q524 332 508 315Q547 333 582 314Q614 295 622 268Q627 252 625 226Z" fill="#e4e9d8"/>
+        <path d="M655 167L784 182Q757 222 707 211Q677 202 655 178Z" fill="#f0b960" stroke="#a37d44" stroke-width="2.5"/>
+        <path d="M654 165Q709 159 788 180Q796 184 786 188L655 179" fill="#f7cd77" stroke="#a37d44" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M671 180L775 184" stroke="#d99949" stroke-width="1.5"/>
+        <circle cx="650" cy="155" r="5" fill="#284c44"/><circle cx="651.5" cy="153.5" r="1.5" fill="white"/>
+        <path d="M638 143q7-5 12-1" fill="none" stroke="#648074" stroke-width="2" stroke-linecap="round"/>
+        <path d="M610 133Q606 105 631 101Q656 100 665 128Z" fill="#487b63" stroke="#355e4f" stroke-width="2.5"/>
+        <path d="M602 134Q645 120 676 132" stroke="#355e4f" stroke-width="8" stroke-linecap="round"/><path d="M619 112q9-5 17-3" fill="none" stroke="#84a58a" stroke-width="3" stroke-linecap="round"/>
+        <path id="scarf-tail" d="M624 227Q583 212 559 229Q544 238 516 223L528 245Q558 254 584 238L623 241Z" fill="#dc7c59" stroke="#b8684d" stroke-width="2"/>
+        <path d="M611 224Q628 237 650 225L654 238Q632 250 614 237Z" fill="#eb976c" stroke="#b8684d" stroke-width="2"/>
+        <path d="M541 279Q570 270 601 294Q631 307 689 289Q699 285 704 295Q685 310 650 316Q603 326 572 307Q551 302 541 279Z" fill="#f4f4e5" stroke="#526f63" stroke-width="2.5"/>
+        <path d="M551 287Q573 291 583 301M562 283Q584 286 594 300" fill="none" stroke="#c0cdbb" stroke-width="2" stroke-linecap="round"/>
+        <path id="leg-front" d="M564 339L545 396L613 454" fill="none" stroke="#dfa64f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M546 334Q557 345 577 337" fill="none" stroke="#fffdf0" stroke-width="16" stroke-linecap="round"/>
+        <g id="foot-back"><path d="M-12-5L14-1L23 6H-13Z" fill="#c48b43"/><path d="M-15 9H19" stroke="#37574d" stroke-width="5" stroke-linecap="round"/></g>
+        <g id="foot-front"><path d="M-12-5L14-1L23 6H-13Z" fill="#edb25a" stroke="#b98a45" stroke-width="1.5"/><path d="M-15 9H19" stroke="#37574d" stroke-width="5" stroke-linecap="round"/></g>
+      </g>
+      <g fill="none" stroke="#8ea89a" stroke-width="2.5" stroke-linecap="round" opacity=".6"><path id="breeze" d="M374 282h45m-70 15h35m-12 25h43"/></g>
+    </svg>
+  </section>
+  <footer>
+    <p class="caption">不赶时间，只追海风。<small>LESS HURRY, MORE HAPPY.</small></p>
+    <div class="controls">
+      <button id="toggle" type="button" aria-pressed="false">Ⅱ 暂停骑行</button>
+      <label for="speed">骑行速度 <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"><output id="speed-value" for="speed">1×</output></label>
+    </div>
+  </footer>
+  <div class="note">一点海风，一点自由，一段慢时光。</div>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const toggle = byId('toggle');
+  const speed = byId('speed');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reducedMotion.matches;
+  let time = 0;
+  let previous = null;
+  function syncButton() {
+    toggle.textContent = playing ? 'Ⅱ 暂停骑行' : '▷ 继续骑行';
+    toggle.setAttribute('aria-pressed', String(!playing));
+  }
+  toggle.addEventListener('click', () => { playing = !playing; syncButton(); });
+  speed.addEventListener('input', () => { byId('speed-value').textContent = `${Number(speed.value)}×`; });
+  reducedMotion.addEventListener('change', event => { playing = !event.matches; syncButton(); });
+  document.addEventListener('visibilitychange', () => { previous = null; });
+  function draw(t) {
+    const angle = t * 3.8;
+    const degrees = angle * 180 / Math.PI;
+    byId('rear-wheel').setAttribute('transform', `rotate(${degrees})`);
+    byId('front-wheel').setAttribute('transform', `rotate(${degrees})`);
+    byId('rider').setAttribute('transform', `translate(0 ${Math.sin(angle * 2) * 1.5})`);
+    const x = 587 + Math.cos(angle) * 27;
+    const y = 454 + Math.sin(angle) * 27;
+    const bx = 1174 - x, by = 908 - y;
+    byId('crank').setAttribute('d', `M${bx} ${by}L${x} ${y}`);
+    byId('leg-front').setAttribute('d', `M564 339Q548 365 ${539 + Math.cos(angle) * 12} ${389 + Math.sin(angle) * 10}L${x} ${y}`);
+    byId('leg-back').setAttribute('d', `M566 343Q590 365 ${603 - Math.cos(angle) * 12} ${391 - Math.sin(angle) * 10}L${bx} ${by}`);
+    byId('foot-front').setAttribute('transform', `translate(${x} ${y})`);
+    byId('foot-back').setAttribute('transform', `translate(${bx} ${by})`);
+    byId('scarf-tail').setAttribute('transform', `rotate(${Math.sin(angle * 1.5) * 4} 624 232)`);
+    byId('road').setAttribute('patternTransform', `translate(${-t * 100 % 220} 0)`);
+    byId('clouds').setAttribute('transform', `translate(${-Math.sin(t * .035) * 65} 0)`);
+    byId('boat').setAttribute('transform', `translate(${983 - Math.sin(t * .06) * 30} ${310 + Math.sin(t * 1.3) * 2})`);
+    byId('breeze').setAttribute('opacity', String(.5 + Math.sin(t * 4) * .3));
+  }
+  function frame(now) {
+    if (previous !== null && playing) time += Math.min((now - previous) / 1000, .05) * Number(speed.value);
+    previous = now;
+    draw(time);
+    requestAnimationFrame(frame);
+  }
+  syncButton();
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
